@@ -58,6 +58,13 @@ class AdminController extends Controller
         $user->is_admin = true;
         $user->save();
 
+        Log::info('Role assigned', [
+            'action' => 'set_admin',
+            'target_user' => $user->id,
+            'assigned_by' => Auth::user()->id,
+            'ip' => request()->ip(),
+        ]);
+
         return redirect(route('admin.dashboard'))->with('message', "$user->name is now administrator");
     }
 
@@ -65,12 +72,26 @@ class AdminController extends Controller
         $user->is_revisor = true;
         $user->save();
 
+        Log::info('Role assigned', [
+            'action' => 'set_revisor',
+            'target_user' => $user->id,
+            'assigned_by' => Auth::user()->id,
+            'ip' => request()->ip(),
+        ]);
+
         return redirect(route('admin.dashboard'))->with('message', "$user->name is now revisor");
     }
 
     public function setWriter(User $user){
         $user->is_writer = true;
         $user->save();
+
+        Log::info('Role assigned', [
+            'action' => 'set_writer',
+            'target_user' => $user->id,
+            'assigned_by' => Auth::user()->id,
+            'ip' => request()->ip(),
+        ]);
 
         return redirect(route('admin.dashboard'))->with('message', "$user->name is now writer");
     }
